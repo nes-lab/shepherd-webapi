@@ -95,6 +95,7 @@ class FastMailEngine(MailEngine):
         if self.mail_srv is not None:
             message = MessageSchema(
                 recipients=[email],
+                cc=[server_config.contact["email"]],
                 subject="[Shepherd] Email Verification",
                 body="Welcome to the Shepherd Nova Testbed!"
                 f"You just need to verify your email to complete registration: {_url}",
@@ -173,9 +174,8 @@ class FastMailEngine(MailEngine):
         log.debug("-> EMAIL XP-Finished" + extra_subj)
         if self.mail_srv is not None:
             message = MessageSchema(
-                recipients=list({email, server_config.contact["email"]})
-                if web_exp.had_errors
-                else [email],
+                recipients=[email],
+                cc=[server_config.contact["email"]] if web_exp.had_errors else [],
                 subject="[Shepherd] Experiment finished" + extra_subj,
                 body=msg,
                 subtype=MessageType.plain,

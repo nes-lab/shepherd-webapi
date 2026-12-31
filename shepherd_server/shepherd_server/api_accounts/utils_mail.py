@@ -78,6 +78,7 @@ class FastMailEngine(MailEngine):
         if self.mail_srv is not None:
             message = MessageSchema(
                 recipients=[email],
+                cc=[server_config.contact["email"]],  # for 2nd route from admin-account
                 subject="[Shepherd] Testbed Approval",
                 body="Welcome to the Shepherd Nova Testbed!"
                 f"\n\nUse the following token for registering this Email-Address: {token}\n"
@@ -95,7 +96,6 @@ class FastMailEngine(MailEngine):
         if self.mail_srv is not None:
             message = MessageSchema(
                 recipients=[email],
-                cc=[server_config.contact["email"]],
                 subject="[Shepherd] Email Verification",
                 body="Welcome to the Shepherd Nova Testbed!"
                 f"You just need to verify your email to complete registration: {_url}",
